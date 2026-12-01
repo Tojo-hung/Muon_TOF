@@ -1,0 +1,144 @@
+\section{Monte Carlo test of the exponential fit}
+
+\subsection{Simulation}
+
+\begin{itemize}
+  \item 10 separations $h = 50$--400 cm, live time 84606.5 s each (= Run 1).
+  \item Spectrum 1, as wired: A starts, B $+$ 200 ns cable stops, 0.877 ns bins.
+  \item Spectrum 2, lifetime mode: start A$\cdot$B, stop second B pulse at 0.1--20 $\mu$s, 20 ns bins.
+\end{itemize}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{rrrrr}
+    \toprule
+    $h$ (cm) & Coincidences & Stopped in B, & Accidentals, & A-decays in \\
+     &  & decay recorded & decay mode & TOF window \\
+    \midrule
+    50  & 1249763 & 459 & 1015 & 8 \\
+    75  & 778652  & 318 & 682  & 3 \\
+    100 & 518411  & 204 & 427  & 1 \\
+    125 & 365289  & 153 & 289  & 3 \\
+    150 & 268778  & 107 & 208  & 3 \\
+    200 & 161018  & 58  & 125  & 0 \\
+    250 & 106200  & 55  & 98   & 0 \\
+    300 & 75511   & 38  & 67   & 0 \\
+    350 & 55392   & 27  & 53   & 0 \\
+    400 & 42774   & 23  & 29   & 0 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Simulated counts per run.}
+\end{table}
+
+Key assumptions:
+\begin{itemize}
+  \item Singles rate 42 s$^{-1}$ per paddle.
+  \item Electron detection efficiency in B $\approx 0.75$ (assumed threshold).
+  \item $\mu^-$ in carbon: $\tau = 2026.3$ ns, with nuclear capture.
+  \item $\mu^+/\mu^- = 1.25$ for stopped muons.
+  \item Spectrum below 0.25 GeV/$c$ is an extrapolation, uncertain by tens of percent.
+\end{itemize}
+
+\subsection{Fit}
+
+\begin{itemize}
+  \item Model: $N(t) = A\,e^{-t/\tau} + B$, binned Poisson likelihood, 0.1--20 $\mu$s.
+  \item Reference: 2124.5 ns ($\mu^+/\mu^-$ mixture). $\tau_0 = 2197$ ns.
+\end{itemize}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{rrrrr}
+    \toprule
+    $h$ (cm) & Counts & $\tau$ (ns) & Error (ns) & Pull \\
+    \midrule
+    50  & 1474 & 2015 & $-215/+244$ & $-0.48$ \\
+    75  & 1000 & 2239 & $-250/+290$ & $+0.42$ \\
+    100 & 631  & 3016 & $-462/+562$ & $+1.74$ \\
+    125 & 442  & 2711 & $-444/+552$ & $+1.18$ \\
+    150 & 315  & 2580 & $-437/+543$ & $+0.93$ \\
+    200 & 183  & 1030 & $-309/+453$ & $-2.87$ \\
+    250 & 153  & 1827 & $-428/+567$ & $-0.60$ \\
+    300 & 105  & 977  & $-321/+439$ & $-3.02$ \\
+    350 & 80   & 991  & $-266/+401$ & $-3.40$ \\
+    400 & 52   & 2275 & $-650/+981$ & $+0.18$ \\
+    \midrule
+    Combined & 4435 & 2198 & $-128/+137$ & $+0.55$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Fit per separation. Pull $= (\tau - 2124.5)/\sigma$.}
+\end{table}
+
+\begin{itemize}
+  \item Combined fit is consistent with 2197 ns, 2124 ns and 2026 ns.
+  \item $\Delta$deviance: 0.00 (2197 vs.\ free), 1.84 (2026 vs.\ 2124). The three cannot be distinguished.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{simulations/mc_lifetime/plots/fit_decay_multiples.png}
+  \caption{Lifetime-mode spectra and fits for all separations.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{simulations/mc_lifetime/plots/fit_tau_vs_h.png}
+  \caption{Fitted $\tau$ against separation, with the combined fit (band), the reference and $\tau_0$.}
+\end{figure}
+
+\subsection{Bias check}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lrrrr}
+    \toprule
+    Pseudo-experiments & Mean $\tau$ (ns) & Std (ns) & Pull $\sigma$ & Coverage \\
+    \midrule
+    $1\times$ Run 1 ($h = 100$ cm)  & 2137.6 & 282  & 1.02 & 0.686 \\
+    $10\times$ live time            & 2121.0 & 84.5 & 0.98 & 0.692 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Pseudo-experiments, truth fit value 2123.9 ns.}
+\end{table}
+
+\begin{itemize}
+  \item Mean pull $-0.10$ ($1\times$), $-0.08$ ($10\times$): no bias.
+  \item Pull width and 68\% coverage are as expected.
+  \item At low signal ($h \geq 200$ cm) the distribution is skewed.
+  \item Three pulls near $-3\sigma$ are unlucky but possible.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{simulations/mc_lifetime/plots/fit_pull_hist.png}
+  \caption{Pull distributions for the pseudo-experiments.}
+\end{figure}
+
+\subsection{As-wired TOF spectrum}
+
+\begin{itemize}
+  \item Fit of the late tail gives 4.6--4.9 ns (real Run 1: 3.30 ns).
+  \item Fits are bad (deviance/ndf from 87 to 2235).
+  \item The slope comes from the timing-jitter shape, not from the lifetime.
+  \item Delayed region (peak $+50$ ns to end): only 23--35 counts, unconstrained.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{simulations/mc_lifetime/plots/fit_tof_example_h100.png}
+  \caption{Simulated TOF spectrum at 100 cm with the tail fit.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{simulations/mc_lifetime/plots/fit_tof_tail_tau_vs_h.png}
+  \caption{Tail-fit $\tau$ against separation.}
+\end{figure}
+
+\subsection{Conclusion}
+
+\begin{itemize}
+  \item The exponential fit recovers the lifetime without bias only in lifetime mode.
+  \item One Run-1-length run gives about $\pm 13\%$ per separation. Ten runs combined give about $\pm 6\%$.
+  \item The as-wired setup cannot measure the lifetime.
+\end{itemize}

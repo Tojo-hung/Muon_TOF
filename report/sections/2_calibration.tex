@@ -1,0 +1,78 @@
+\section{Calibration}
+
+\begin{enumerate}
+  \item An ORTEC 462 time calibrator gives pulses at multiples of the period, up to the range.
+  \item File \texttt{pXXX\_rYYY}: period XXX, range YYY, in units of 0.01\,$\mu$s.
+  \item Each run lasts 10\,s.
+  \item Peak position $=$ count-weighted centroid of adjacent bins.
+  \item Each peak is assigned an integer $k$, giving $t = k \times$ period.
+  \item Linear fit of $V$ against $t$, using peaks up to 360\,ns.
+\end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lccc}
+    \toprule
+    Run & Period (ns) & Range (ns) & Peaks \\
+    \midrule
+    \texttt{p001\_r008} & 10  & 80   & 6  \\
+    \texttt{p001\_r256} & 10  & 2560 & 44 \\
+    \texttt{p002\_r008} & 20  & 80   & 3  \\
+    \texttt{p004\_r008} & 40  & 80   & 2  \\
+    \texttt{p008\_r256} & 80  & 2560 & 5  \\
+    \texttt{p016\_r256} & 160 & 2560 & 2  \\
+    \texttt{p032\_r256} & 320 & 2560 & 1  \\
+    \bottomrule
+  \end{tabular}
+  \caption{Calibration runs (63 peaks in total).}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{calibration/plots/p001_r008_10s.png}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{calibration/plots/p001_r256_10s.png}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{calibration/plots/p002_r008_10s.png}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{calibration/plots/p004_r008_10s.png}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{calibration/plots/p008_r256_10s.png}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{calibration/plots/p016_r256_10s.png}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{calibration/plots/p032_r256_10s.png}
+\end{figure}
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{calibration/plots/calibration_fit.png}
+  \caption{Linear fit and residuals. Shaded band: $\pm$ half a bin.}
+\end{figure}
+
+\subsection*{Result}
+\begin{align*}
+  V &= (0.022800\,\mathrm{V/ns})\, t - 0.5133\,\mathrm{V} \\
+  t\,(\mathrm{ns}) &= 43.859\, V(\mathrm{V}) + 22.51
+\end{align*}
+
+\begin{itemize}
+  \item One 0.02\,V bin $= 0.877$\,ns.
+  \item 52 peaks fitted: rms residual 0.26\,ns, maximum 0.73\,ns.
+  \item Above 360\,ns (11 peaks, not fitted): deviation up to 5.1\,ns.
+  \item The zero offset assumes no extra start--stop delay in the calibrator.
+  \item Assumes the same TAC settings as in Run 1.
+\end{itemize}

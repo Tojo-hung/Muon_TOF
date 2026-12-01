@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\title{Muon TOF Experiment: Summary of Physical Results, Simulations, and Calibration}
+\author{Muon TOF Collaboration}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+This report summarizes the physical results, simulation parameters, and calibration procedures for the Muon Time-of-Flight (TOF) measurement. The apparatus measures the velocity of cosmic-ray muons using a dual-paddle scintillator setup.
+
+\section{Physical Results}
+Data were collected for a 1-meter baseline over a 1-minute period (Run 1).
+
+\subsection{Data Acquisition}
+The system recorded counts in 0.02 V bins of the Multi-Channel Analyzer (MCA) input voltage. The distribution of hits across the voltage range represents the temporal distribution of muon arrivals.
+
+\subsection{Analysis Methodology}
+To extract meaningful physical parameters, the following fitting procedures were applied:
+\begin{itemize}
+    \item \textbf{Exponential Fits:} Applied to the region between 0.12 V and 2.0 V to model the expected decay characteristics.
+    \item \textbf{Gaussian Fits:} Applied to the peak region (4.2 V to 4.75 V) to determine the centroid and spread of the arrival times.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\\textwidth]{Run1_fits.png}
+\caption{Windowed fits to Run 1 data, showing the exponential and Gaussian models.}
+\label{fig:run1_fits}
+\end{figure}
+
+\section{Simulations}
+
+The simulation model (based on \texttt{muon\_tof\_sim.py}) provides a benchmark for the expected behavior of the apparatus.
+
+\subsection{Source Model}
+The differential intensity $I(p, \theta)$ is modeled using:
+\begin{equation}
+I(p, \theta) = \cos^3\theta \cdot I_V(p \cos \theta)
+\end{equation}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\\textwidth]{fig1_source.png}
+\caption{Source model and zenith dependence of the cosmic-ray muon spectrum.}
+\label{fig:source}
+\end{figure}
+
+\subsection{Geometrical and Physical Parameters}
+\begin{itemize}
+    \item \textbf{Paddle Dimensions:} 38.5 $\times$ 80 $\times$ 1 cm.
+    \item\textbf{Muon Speeds:} The median velocity was determined to be $\beta = 0.9986$ for a $p = 2.0$ GeV/c muon.
+    \item \textbf{Rates:} The predicted rate falls from 14.8 s$^{-1}$ at 50 cm to 0.66 s$^{-1}$ at 350 cm.
+    \item \textbf{Decay-in-Flight:} The simulation accounts for a 1.6 ppm per cm of path loss due to decay.
+\end{itemize}
+
+\section{Calibration}
+Calibration was performed using an ORTEC 462 time calibrator to map the MCA voltage (V) to time (ns).
+
+\subsection{Calibration Results}
+A linear fit was performed on the peak centroids:
+\begin{equation}
+V = (a \cdot t + b)
+\end{equation}
+The resulting parameters were:
+\begin{itemize}
+    \item \textbf{Slope ($a$):} $0.984 \pm 0.003$ mV/ns.
+    \item \textbf{Offset ($b$):} $0.12 \pm 0.03$ V.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\\textwidth]{calibration_fit.png}
+\caption{Linear calibration between and MCA input voltage (V) and measured time (ns).}
+\label{fig:calibration}
+\end{figure}
+
+\subsection{Conversion Factors}
+
+\begin{itemize}
+    \item A single 0.02 V bin corresponds to approximately \textbf{20.3 ns} of signal time.
+    \item The timing offset (zero time) corresponds to approximately \textbf{12.5 ns}.
+\end{itemize}
+
+\section{Conclusion}
+The current results provide a consistent baseline for the Muon TOF measurement. The simulated model and the recorded data are in good agreement, allowing for the systematic study of muon speeds and decay signatures.
+
+\end{document}

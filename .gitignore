@@ -1,0 +1,15 @@
+# OS / Python
+.DS_Store
+__pycache__/
+*.pyc
+
+# LaTeX build files
+*.aux
+*.log
+*.synctex.gz
+
+# Simulation outputs (regenerate by running the scripts)
+simulations/**/*.csv
+simulations/geant4/output/paddle_tof
+
+# Keep raw lab data: data/ and calibration/ CSVs stay tracked

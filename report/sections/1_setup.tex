@@ -1,0 +1,45 @@
+\section{Setup}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\linewidth]{report/figures/apparatus_sketch.pdf}
+  \caption{Apparatus: paddle A fixed, paddle B movable (drawn at 200 cm; Run 1 used 100 cm).}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{report/figures/process_diagram.pdf}
+  \caption{Electronics: A starts the TAC, delayed B stops it. The diagram shows a 10--20 ns delay; Run 1 used a 200 ns delay cable.}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{ll}
+    \toprule
+    Paddles & 2 plastic scintillators, $38.5 \times 80$ cm (1 cm thick, assumed) \\
+    MCA & 500 channels, 0--10 V \\
+    Time calibrator & ORTEC 462 \\
+    \midrule
+    Run 1 date & 30-11-2026 \\
+    Separation & 1 m \\
+    Delay on B & 200 ns cable \\
+    Duration & 84606.5 s \\
+    Counts & 493743 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Hardware and Run 1.}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lc}
+    \toprule
+    Quantity (100 cm) & Simulation \\
+    \midrule
+    Mean TOF & 3.54 ns \\
+    TOF spread, as measured & 1.88 ns \\
+    Coincidence rate & 6.13 s$^{-1}$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Simulation predictions (not data), open sky. The spread includes assumed detector timing effects.}
+\end{table}
