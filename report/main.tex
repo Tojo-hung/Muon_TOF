@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,float,caption}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../}}
+\captionsetup{font=small}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\title{Muon Time of Flight: Calibration and Run 1}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+Key result & Value \\
+\midrule
+Bin width (0.02 V) & 0.877 ns \\
+Calibration (up to 360 ns) & $t = 43.859\,V + 22.51$ ns \\
+Run 1 peak (1 m) & 218.7 ns \\
+Peak minus 200 ns cable & 18.7 ns (not yet the flight time) \\
+Peak width $\sigma$ & 3.5 ns \\
+Muon lifetime & not measured \\
+\bottomrule
+\end{tabular}
+\end{table}
+\input{sections/1_setup}
+\input{sections/2_calibration}
+\input{sections/3_spectrum}
+\input{sections/4_timing}
+\input{sections/5_lifetime}
+\appendix
+\input{sections/A_mc_lifetime}
+\end{document}

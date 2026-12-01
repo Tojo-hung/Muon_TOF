@@ -1,0 +1,53 @@
+\section{Timing peak}
+
+Run 1, separation 1~m. Calibration: $t = 43.859\,V + 22.51$~ns.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{data/run1/Run1_peak_time_minus_delay.png}
+\caption{Timing peak, 200~ns cable delay subtracted. Gaussian + constant fit.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lr}
+\toprule
+Quantity & Value \\
+\midrule
+Peak mean & 218.7~ns \\
+Cable delay (assumed exact) & 200~ns \\
+Mean minus delay & 18.7~ns \\
+Width $\sigma$ & 3.5~ns \\
+$\chi^2/\mathrm{ndf}$ & 39 (poor fit) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+18.7~ns is \textbf{not} the flight time. Simulation predicts about 3.5~ns at 1~m.
+The remaining 15~ns or so is probably other cables, electronics and zero offset.
+
+\subsection{Late tail}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{data/run1/Run1_tail_fit.png}
+\caption{Log scale, delay subtracted. Exponential + constant fit, 24--60~ns.}
+\end{figure}
+
+\begin{itemize}
+\item Decay constant: $\tau = 3.30 \pm 0.07$~ns (fit error).
+\item Constant: $C = 38 \pm 2$ counts per bin.
+\item $\chi^2/\mathrm{ndf} = 2.1$.
+\item Changing the fit window gives $\tau = 2.9$--4.0~ns.
+\item This is not a muon lifetime. The early side also has a tail, so the likely
+cause is detector or electronics response (untested).
+\end{itemize}
+
+\subsection{Next steps}
+
+\begin{itemize}
+\item Take a second separation with the same cables, settings and fit window.
+\item Simulated mean flight time: 3.5~ns at 100~cm, 10.2~ns at 300~cm.
+Expected shift: about 6.7~ns (7--8 bins).
+\item Try a fit with a Gaussian core and two exponential tails.
+\end{itemize}

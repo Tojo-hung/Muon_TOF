@@ -1,0 +1,50 @@
+\section{Lifetime check}
+
+Model~\cite{coan}: $N = A\,e^{-t/\tau} + B$, with $t$ left in volts. This tests the shape only.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ccc}
+\toprule
+Range (V) & $\tau$ (V) & Deviance/ndf \\
+\midrule
+0.12--2 & 0.106 & 159 \\
+1--4 & 0.61 & 4.9 \\
+5--9 & 0.60 & 1.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{data/run1/Run1_lifetime_model.png}
+\caption{Run 1 against the decay model in three ranges.}
+\end{figure}
+
+\textbf{Conclusion: no muon lifetime.}
+\begin{itemize}
+\item The fits are poor, and $\tau$ depends on the range.
+\item The whole 0--10\,V span is only about 22--461\,ns, far shorter than $2.2\,\mu$s.
+\item The wiring (A start, B stop) measures time of flight, not decay time.
+\end{itemize}
+
+\subsection*{Published setups}
+\begin{itemize}
+\item One plastic cylinder: $2.12 \pm 0.02\,\mu$s~\cite{coan}.
+\item Three 1\,cm EJ-200 paddles, Al absorber, oscilloscope: 1.75--2.00\,$\mu$s~\cite{cerasole}.
+\item We found no paper using two thin paddles with a TAC and MCA.
+\end{itemize}
+
+\subsection*{For a lifetime run}
+\begin{itemize}
+\item Start: prompt A$\cdot$B coincidence.
+\item Stop: a later second pulse in B, with the first pulse blocked.
+\item TAC range 10--20\,$\mu$s.
+\item Paddles close together.
+\item Run for days to weeks. Estimated stops in B at 1\,m: about 13 per hour, before detection losses.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{coan} T.~Coan, T.~Liu and J.~Ye, \emph{Am. J. Phys.} \textbf{74}, 161 (2006), arXiv:physics/0502103.
+\bibitem{cerasole} Cerasole \emph{et al.}, \emph{Eur. J. Phys.} \textbf{47}, 035402 (2026), \href{https://doi.org/10.1088/1361-6404/ae66bb}{doi:10.1088/1361-6404/ae66bb}.
+\end{thebibliography}

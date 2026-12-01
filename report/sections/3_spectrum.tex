@@ -1,0 +1,61 @@
+\section{Run 1 spectrum}
+
+1\,m, 30-11-2026. 500 bins, 0--10\,V.
+
+\begin{figure}[H]
+  \centering
+  % trim removes the software title banner
+  \includegraphics[width=0.85\linewidth,trim=0 0 0 57,clip]{data/run1/Run1.png}
+  \caption{LabVIEW MCA screenshot.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{data/run1/Run1_spectrum.png}
+  \caption{Spectrum, linear (top) and log (bottom).}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lr}
+    \toprule
+    Range (V) & Counts \\
+    \midrule
+    0--1  & 370767 \\
+    1--4  & 18990 \\
+    4--5  & 98534 \\
+    5--10 & 5452 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Counts by voltage range.}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{data/run1/Run1_fits.png}
+  \caption{Windowed fits with residuals.}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{llll}
+    \toprule
+    Model & Window (V) & Parameters & $\chi^2/\mathrm{ndf}$ \\
+    \midrule
+    Exponential + constant & 0.12--2 & $V_0 = 0.104 \pm 0.003$\,V & 158 \\
+                           &         & $C = 224 \pm 23$ & \\
+    \addlinespace
+    Gaussian + constant    & 4.2--4.75 & $\mu = 4.474 \pm 0.002$\,V & 39 \\
+                           &           & $\sigma = 0.080 \pm 0.002$\,V & \\
+                           &           & $C = 514 \pm 70$ & \\
+    \bottomrule
+  \end{tabular}
+  \caption{Fit results.}
+\end{table}
+
+\begin{itemize}
+  \item Both fits are poor.
+  \item Across fit windows, $\mu$ is stable (4.472--4.480\,V); $\sigma$ is not (0.054--0.097\,V).
+  \item Below 2\,V is under ${\sim}110$\,ns, less than the 200\,ns delay cable,
+        so these cannot be normal through-going muons. Origin unknown, untested.
+\end{itemize}

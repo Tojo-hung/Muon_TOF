@@ -1,0 +1,117 @@
+paddles 38.5 x 80.0 x 1.0 cm, overburden 0.0 g/cm^2, source 'caprice_reyna', 1,000,000 muons per height
+
+A1. Stopping power and CSDA range vs PDG muon tables (Groom, Mokhov, Striganov 2001)
+ material  T (MeV)   dE/dx     PDG  diff %     range       PDG  diff %
+      pvt       10   7.917   7.917   -0.00     0.706     0.697    1.32
+      pvt       20   4.816   4.816    0.01     2.398     2.389    0.37
+      pvt       40   3.187   3.187   -0.01     7.707     7.698    0.12
+      pvt      100   2.236   2.237   -0.03    31.344    31.330    0.04
+      pvt      300   1.956   1.957   -0.07   130.395   130.300    0.07
+      pvt     1000   2.063   2.066   -0.17   479.810   479.200    0.13
+      pvt    10000   2.410   2.433   -0.96  4393.057  4358.000    0.80
+      air       10   7.039   7.039    0.00     0.797     0.786    1.33
+      air       20   4.294   4.294   -0.01     2.696     2.686    0.38
+      air       40   2.847   2.847    0.01     8.644     8.633    0.12
+      air      100   2.013   2.013    0.01    35.026    35.010    0.05
+      air      300   1.818   1.819   -0.05   143.092   143.000    0.06
+      air     1000   2.016   2.020   -0.18   508.280   507.700    0.11
+      air    10000   2.606   2.627   -0.80  4235.072  4204.000    0.74
+ concrete       20   4.084   4.084   -0.00     2.847     2.835    0.41
+ concrete      100   1.925   1.925    0.02    36.654    36.640    0.04
+ concrete      300   1.710   1.711   -0.05   150.627   150.600    0.02
+ concrete     1000   1.830   1.834   -0.21   546.656   546.000    0.12
+ concrete    10000   2.175   2.197   -0.98  4901.607  4855.000    0.96
+
+A2. Source models: integral intensities (m^-2 s^-1 sr^-1 and m^-2 s^-1)
+    references: PDG I_V(p > 1 GeV/c) ~ 70; Rossi 1948 hard component I_V = 83; PDG 'about 1 per cm^2 per minute' = 167 through a horizontal surface
+          model  I_V(>1)  I_V(>0.35)  I_V(>0.2)   I_V(all)   J_horiz(all)  n_eff
+  caprice_reyna     62.6        81.7       85.6       87.9          138.1   2.00
+   caprice_cos2     62.6        81.7       85.6       87.9          138.1   2.00
+           guan     60.4        78.5       83.6       88.3          134.1   2.14
+         shukla     57.5        74.9       80.1       87.0          137.1   1.99
+   reyna_bugaev     70.2        85.8       87.6       88.0          138.2   2.00
+
+A3. Geometry: Monte Carlo vs the analytic acceptance integral (cos^2 source, no matter, no decay)
+ h (cm)  G_2 (cm^2 sr)  <L> analytic   <L> MC  I_V G_2 (/s)  MC geom (/s)  MC/analytic
+     50        1681.16         55.41    55.40       14.7822       14.7921       1.0007
+    100         698.09        104.65   104.64        6.1383        6.1391       1.0001
+    150         361.30        153.68   153.67        3.1769        3.1766       0.9999
+    200         216.44        202.96   202.96        1.9031        1.9028       0.9998
+    250         142.94        252.45   252.45        1.2568        1.2565       0.9998
+    300         101.04        302.09   302.08        0.8884        0.8882       0.9997
+    350          75.05        351.81   351.81        0.6599        0.6597       0.9997
+    (the notebook's cos^2 table gives G = 1681.23, 698.11, ..., 75.05 cm^2 sr for the same paddles)
+
+B1. Rates (CAPRICE94 data × Reyna scaling)
+    single-paddle muon rate (open sky, all directions): 42.5 /s; accidental coincidences in a 50 ns window: 1.81e-04 /s
+    h  <theta>     <L>  rate (/s)   MC err     /min  N in run  mu+/mu-  p<0.2 share
+   50    21.98   55.40    14.7680   0.0176    886.1     26582    1.239       0.0209
+  100    14.92  104.65     6.1309   0.0064    367.9     11036    1.239       0.0231
+  150    10.98  153.68     3.1727   0.0032    190.4      5711    1.239       0.0240
+  200     8.59  202.96     1.9004   0.0019    114.0      3421    1.239       0.0244
+  250     7.02  252.45     1.2549   0.0013     75.3      2259    1.239       0.0246
+  300     5.92  302.09     0.8869   0.0009     53.2      1596    1.239       0.0247
+  350     5.11  351.81     0.6587   0.0007     39.5      1186    1.239       0.0247
+
+B2. Speeds of the muons that make a coincidence (at the mid-plane of paddle A)
+    h  <p> GeV/c  median p   <beta>  c/<1/beta>  beta: 1%      5%     25%     50%  <gamma>  med gamma
+   50       4.79      2.13   0.9887      0.9869    0.8090  0.9475  0.9940  0.9988     45.3       20.2
+  100       4.52      2.02   0.9878      0.9858    0.7968  0.9428  0.9934  0.9986     42.9       19.1
+  150       4.43      1.98   0.9875      0.9853    0.7923  0.9409  0.9931  0.9986     42.0       18.8
+  200       4.39      1.96   0.9873      0.9852    0.7902  0.9400  0.9930  0.9986     41.6       18.6
+  250       4.37      1.95   0.9872      0.9851    0.7896  0.9396  0.9929  0.9985     41.4       18.5
+  300       4.36      1.95   0.9872      0.9851    0.7894  0.9393  0.9929  0.9985     41.3       18.5
+  350       4.35      1.95   0.9872      0.9851    0.7894  0.9392  0.9929  0.9985     41.2       18.4
+
+B3. Time of flight
+    h     <L>  <TOF> true  sd true  <TOF> meas  sd meas  err of mean in run  dE (MeV)
+   50   55.40      1.8731   0.2153      1.8723    1.427              0.0088      2.64
+  100  104.65      3.5426   0.2636      3.5409    1.877              0.0179      2.63
+  150  153.68      5.2048   0.3409      5.2025    2.053              0.0272      2.71
+  200  202.96      6.8754   0.4343      6.8728    2.142              0.0366      2.82
+  250  252.45      8.5528   0.5315      8.5500    2.200              0.0463      2.94
+  300  302.09     10.2348   0.6326     10.2319    2.247              0.0562      3.06
+  350  351.81     11.9196   0.7322     11.9166    2.289              0.0665      3.19
+    fit <TOF> vs <L>:  v = 29.509 +- 0.102 cm/ns = (0.9843 +- 0.0034) c for 30 min per position (offset -0.0053 ns)
+    expected from the spectrum, c/<1/beta> = 0.9862 c
+    same fit against h instead of <L>: v = 0.9986 c  (path-length bias +1.45 %)
+    two-position method (MIT eq. 11), 50 and 350 cm: v = (0.9843 +- 0.0066) c
+    one simulated run (Poisson counts): v = (0.9886 +- 0.0034) c
+
+C1. Fraction of geometric coincidences lost between the paddle mid-planes
+    h  decay (ppm)  theory <L/bg>/(c tau0)  tau recovered (ns)  ranged out (ppm)  <1/(beta gamma)>
+   50         80.7                    80.1              2182.5             562.6            0.0961
+  100        161.1                   160.0              2181.8             672.3            0.1009
+  150        241.4                   239.7              2181.2             732.3            0.1028
+  200        321.6                   319.3              2180.8             782.2            0.1036
+  250        401.7                   398.8              2180.5             834.7            0.1041
+  300        481.9                   478.3              2180.1             867.5            0.1043
+  350        561.9                   557.6              2179.8             907.9            0.1044
+    lab-frame mean life of the accepted muons: <gamma> tau0 = 91 us (median 41 us); rest value 2.1970 us
+    decay length c tau0 / <1/(beta gamma)> = 6.64 km; separation for a 1 % decay loss = 66 m, for 10 % = 664 m
+
+C2. Can the decay be seen in counts vs separation? (fit of the decay amplitude, free normalisation)
+    signal: decay loss changes by 481 ppm between 50 and 350 cm
+    live time for a 3 sigma detection: 2.08e+07 s per position = 5 years in total
+    live time for a 10 % lifetime measurement: 51 years in total
+    bias on the fitted decay amplitude (1 = true lifetime) from acceptance errors:
+      every separation 1 mm larger than believed    ln-rate shift 50->350 cm:     +1471 ppm   amplitude bias     -3.8
+      paddle width 1 mm larger than believed        ln-rate shift 50->350 cm:      +827 ppm   amplitude bias     -2.4
+      zenith exponent 2.1 instead of 2.0            ln-rate shift 50->350 cm:     +9238 ppm   amplitude bias    -26.2
+      muons stopping in the air gap ignored         ln-rate shift 50->350 cm:      +345 ppm   amplitude bias     -0.8
+
+D. Sensitivity to the source model and to the overburden
+                              case  R(50) /s  R(350) /s  R350/R50  v_fit/c  beta 5%  decay 350 (ppm)  stopped 50 / 350 (ppm)
+                     caprice_reyna    14.768     0.6587   0.04460   0.9840   0.9400              562          563 /   908
+                      caprice_cos2    14.765     0.6587   0.04461   0.9845   0.9389              562          820 /   963
+                              guan    14.561     0.6573   0.04514   0.9738   0.8928              686         3083 /  4189
+                            shukla    14.353     0.6394   0.04455   0.9667   0.8532              776         8008 /  9395
+                      reyna_bugaev    14.798     0.6602   0.04462   0.9937   0.9755              386           11 /    26
+ caprice_reyna + 46 g/cm2 concrete    14.440     0.6423   0.04448   0.9836   0.9355              572          696 /   988
+caprice_reyna + 100 g/cm2 concrete    14.015     0.6226   0.04443   0.9822   0.9284              593          820 /  1128
+caprice_reyna + 200 g/cm2 concrete    13.119     0.5819   0.04436   0.9815   0.9238              606          876 /  1182
+      caprice_cos2 vs default: ln-rate shift 50->350 cm     +192 ppm, amplitude bias    -0.5
+              guan vs default: ln-rate shift 50->350 cm   +11933 ppm, amplitude bias   -34.4
+            shukla vs default: ln-rate shift 50->350 cm    -1300 ppm, amplitude bias    +2.6
+
+figures and this log are in figures/v2/
