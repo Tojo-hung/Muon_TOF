@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,float,caption,xcolor,colortbl,enumitem}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../}}
+\captionsetup{font=small}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcommand{\ns}{\,\mathrm{ns}}
+\newcommand{\V}{\,\mathrm{V}}
+\definecolor{rec}{HTML}{E8F0FB}
+\definecolor{old}{HTML}{F3F3F1}
+\title{Muon Time of Flight: Calibration\\[2pt]\large and how much the Run 1 / Run 2 peaks depend on it}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+
+%===================================================================
+\section*{Summary}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+Quantity & Value \\
+\midrule
+TAC calibration, no cable & $t = 43.86\,V + 22.5\ns$ \quad (0.877 ns per bin) \\
+Delay cable (labelled 200 ns) & $D = 207.2 \pm 0.1\,(\mathrm{stat}) \pm 0.6\,(\mathrm{syst})\ns$ \\
+Calibration for data taken with the cable & $t - D = 44.23\,(V - 4.228)\ns$ \quad (0.885 ns per bin) \\
+\rowcolor{rec} Run 1 peak (1.00 m, 30 Nov), cable removed & $10.91 \pm 0.15\ns$ \\
+\rowcolor{rec} Run 2 peak (1.36 m, 1 Dec), cable removed & $\phantom{1}6.45 \pm 0.17\ns$ \\
+Run 2 $-$ Run 1 & $-4.46 \pm 0.15\ns$ \quad (expected $\ge +1.2\ns$) \\
+Peak spread over the six valid methods & $0.9$--$1.0\ns$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \textbf{The cable is 7.2 ns longer than its label.} If you subtract a nominal 200 ns, every peak comes out about 7.9 ns too late. Earlier numbers near 18.8 ns came from this.
+\item \textbf{How the peak is calibrated matters at the sub-ns level.} The four cable-in methods agree within 0.25 ns. Calibrating without the cable and then subtracting $D$ moves both peaks about 0.7 ns later, because the TAC gain and offset changed between the two calibration sessions.
+\item \textbf{Run 2 $-$ Run 1 does not depend on the method:} $-4.42$ to $-4.48\ns$ in every case, including the old one.
+\item \textbf{That difference has the wrong sign.} Run 2 has 36 cm more flight path, so its peak should be at least 1.2 ns \emph{later}. It is 4.5 ns earlier, 5.7 ns from the minimum expected. No calibration choice can explain this: the start--stop offset most likely changed between 30 Nov and 1 Dec (Section~\ref{sec:runs}).
+\item \textbf{Recommendation:} use the cable-in calibration (method A, \texttt{tof\_calibration.py}) for data taken with the cable. Quote $\pm 0.11\ns$ for the choice of method, and do not compare absolute peak times from different days until each day's offset has been measured.
+\end{itemize}
+
+%===================================================================
+\section{Equipment and data}
+
+\begin{itemize}
+\item An ORTEC 462 time calibrator sends a START pulse, then STOP pulses at exactly $k \times P$ ($P$ = period, $k = 1, 2, 3, \dots$).
+\item The TAC turns the START--STOP interval into a voltage. The MCA records it in 500 bins of 0.02 V, covering 0--10 V.
+\item For the cable runs, the cable goes between the calibrator STOP output and the TAC STOP input. Nothing else changes.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llccccl}
+\toprule
+File & Cable & Period (ns) & Range (ns) & Counts & Peaks & Note \\
+\midrule
+\texttt{p001\_r008\_10s} & no & 10  & 80   & 293  & 6  & \\
+\texttt{p001\_r256\_10s} & no & 10  & 2560 & 578  & 44 & \\
+\texttt{p002\_r008\_10s} & no & 20  & 80   & 300  & 3  & \\
+\texttt{p004\_r008\_10s} & no & 40  & 80   & 392  & 2  & \\
+\texttt{p008\_r256\_10s} & no & 80  & 2560 & 1578 & 5  & \\
+\texttt{p016\_r256\_10s} & no & 160 & 2560 & 1138 & 2  & \\
+\texttt{p032\_r256\_10s} & no & 320 & 2560 & 911  & 1  & \\
+\midrule
+\texttt{cabletest\_10ns}  & yes & 10 & -- & 630 & 25 & \\
+\texttt{cabletest\_220ns} & yes & 20 & -- & 293 & 12 & 200 ns cable $+$ 20 ns period \\
+\texttt{cabletest\_40ns}  & yes & 40 & -- & 268 & 6  & file also holds the 10 ns run$^*$ \\
+\midrule
+\texttt{Run1\_1m\_30-11-2026} & yes & \multicolumn{4}{l}{muon data, 1.00 m separation, 30 Nov} & \\
+\texttt{run2\_1-36m\_dec1}    & yes & \multicolumn{4}{l}{muon data, 1.36 m separation, 1 Dec} & \\
+\bottomrule
+\end{tabular}
+\caption{Calibration runs and the two muon runs. No-cable files are in \texttt{calibration/no\_delay\_cable/} and cable files in
+\texttt{calibration/200ns\_delay\_cable/}. No-cable file names give the period and range in units of 0.01 $\mu$s.\\
+$^*$The MCA was not cleared after the 10 ns run, so the 40 ns counts are the difference between the two files.}
+\end{table}
+
+%===================================================================
+\section{Step 1: TAC calibration without the cable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{calibration/200ns_delay_cable/plots/calib_nocable_spectra.png}
+\caption{The seven calibrator runs without the cable. Each spike is one multiple $k \times P$.}
+\end{figure}
+
+\begin{itemize}
+\item Peak position: the count-weighted mean of the peak's bins. Each peak is assigned its multiple $k$, so its true time is $t = kP$.
+\item A straight line of $V$ against $t$ is fitted to the 52 peaks below 360 ns. Above 360 ns the TAC is no longer linear (up to 5 ns off).
+\item \textbf{Result:} $V = 0.02280\,t - 0.513$, i.e.\ $t = 43.86\,V + 22.5\ns$. Residuals are 0.26 ns rms.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{calibration/no_delay_cable/plots/calibration_fit.png}
+\caption{No-cable fit and its residuals.}
+\end{figure}
+
+%===================================================================
+\section{Step 2: Timing the delay cable}
+
+The cable adds the same delay $D$ to every STOP pulse:
+\[
+\text{no cable: } V = a\,(kP) + b, \qquad \text{with cable: } V = a\,(kP + D) + b .
+\]
+Every peak therefore moves up by $aD$. Any delay in the calibrator or its short leads appears in both equations and cancels, so $D$ is the delay of the cable alone.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{calibration/200ns_delay_cable/plots/delay_cable_spectra.png}
+\caption{The three cable runs (top) against the no-cable 10 ns run (bottom, drawn downward). The cable moves the peaks to 4.4--9.8 V.}
+\end{figure}
+
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}
+\centering
+\small
+\begin{tabular}{cccc}
+\toprule
+$P$ (ns) & Lowest (V) & Time (ns) & $-P$ (ns) \\
+\midrule
+10 & 4.455 & 217.9 & 207.9 \\
+20 & 4.679 & 227.7 & 207.7 \\
+40 & 5.136 & 247.8 & 207.8 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Lowest cable peak in each run, converted with Step 1.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\linewidth}
+\vspace{0pt}
+\begin{itemize}
+\item The last column agrees only if the lowest peak is $k = 1$ in every run.
+\item A global fit uses all peaks below 360 ns (52 without the cable, 25 with), with $D$ as a third parameter.
+\item \textbf{Result:} $D = 207.2 \pm 0.1\,(\mathrm{stat}) \pm 0.6\,(\mathrm{syst})\ns$.
+\end{itemize}
+\end{minipage}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\linewidth]{calibration/200ns_delay_cable/plots/delay_cable_global_fit.png}\hfill
+\includegraphics[width=0.5\linewidth]{calibration/200ns_delay_cable/plots/delay_cable_per_peak.png}
+\caption{Left: the cable peaks, drawn at $kP + D$, lie on the same line as the no-cable peaks. Right: $D$ from each cable peak separately. It falls by 1.2 ns from one end to the other, because the TAC gain was 0.9\% lower in the cable session than in the no-cable runs. This is the $\pm 0.6$ ns systematic.}
+\end{figure}
+
+%===================================================================
+\section{Step 3: Calibration for data taken with the cable}
+
+The cable runs are fitted on their own, with $t = kP$:
+\[
+V = a'\,(kP) + b'' \quad\Rightarrow\quad t - D = \frac{V - b''}{a'} .
+\]
+\begin{itemize}
+\item The cable delay is absorbed into $b''$, so $D$ never has to be known, and the gain is the one from the cable session.
+\item Only the first peaks ($kP \le 60$ ns, 10 peaks) are used, because the run peaks sit next to them.
+\item \textbf{Result:} $a' = 22.61 \pm 0.03$ mV/ns and $b'' = 4.2276 \pm 0.0014$ V, so $t - D = 44.23\,(V - 4.228)\ns$.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\linewidth]{calibration/200ns_delay_cable/plots/calib_cable_in_fit.png}
+\caption{Cable-in calibration with 10 peaks. Dashed line: the Run 1 peak.}
+\end{figure}
+
+%===================================================================
+\section{How much the calibration method moves the peaks}
+\label{sec:methods}
+
+Each run's timing peak is fitted \emph{once}, in volts, with a Gaussian plus a constant:
+\begin{itemize}
+\item Run 1: $V = 4.4742 \pm 0.0020\V$ ($\sigma = 3.5\ns$), fitted over 4.20--4.75 V.
+\item Run 2: $V = 4.3735 \pm 0.0027\V$ ($\sigma = 3.5\ns$), fitted within $\pm 15\ns$ of the maximum.
+\end{itemize}
+Each voltage is then converted with seven calibrations. A--D use the cable runs, E--F use the no-cable runs plus $D$, and G is the old method.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{calibration/plots/method_comparison.png}
+\caption{Left: peak time (interval minus cable) for each method. The dotted lines mark the recommended method A. Right: Run 2 $-$ Run 1. The blue band is the region allowed by the extra 36 cm of flight path at $\le c$.}
+\label{fig:methods}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{clrrrrr}
+\toprule
+ & Method & Run 1 & Run 2 & R2 $-$ R1 & $\Delta$Run 1 & $\Delta$Run 2 \\
+\midrule
+\rowcolor{rec} A & Cable-in, first peaks $kP \le 60$ ns (\textbf{recommended}) & 10.91 & 6.45 & $-4.46$ & -- & -- \\
+B & Cable-in, all comb peaks $\le 360$ ns & 10.69 & 6.21 & $-4.48$ & $-0.22$ & $-0.25$ \\
+C & Cable-only, $D$ assumed 200 ns, minus 200 & 10.91 & 6.46 & $-4.46$ & $0.00$ & $0.00$ \\
+D & Nearest comb peak (10 ns, $k = 1$) & 10.87 & 6.41 & $-4.46$ & $-0.04$ & $-0.04$ \\
+\midrule
+E & No-cable calibration minus measured $D$ & 11.57 & 7.15 & $-4.42$ & $+0.66$ & $+0.69$ \\
+F & Global fit ($a$, $b$, $D$ together) & 11.62 & 7.20 & $-4.42$ & $+0.71$ & $+0.75$ \\
+\midrule
+\rowcolor{old} G & No-cable calibration minus nominal 200 ns (old) & 18.75 & 14.33 & $-4.42$ & $+7.84$ & $+7.88$ \\
+\bottomrule
+\end{tabular}
+\caption{Peak times in ns, as interval minus the delay cable. $\Delta$ is the shift from method A. Statistical errors: 0.10 ns (Run 1) and 0.13 ns (Run 2).}
+\label{tab:methods}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Cable-in methods (A--D): spread 0.22 ns (Run 1), 0.25 ns (Run 2).} This is about twice the statistical error. Method C gives the same numbers as A because it is the same fit: assuming $D = 200$ ns only relabels the axis, and the 200 cancels when you subtract it. B is 0.2 ns lower because it fits a slightly lower slope over a wider range (22.47 vs 22.61 mV/ns), and the run peaks lie outside the comb.
+\item \textbf{No-cable methods (E--F): about 0.7 ns later.} This is the real systematic between the two approaches, about $6\times$ the statistical error. It is the same gain and offset change between sessions that produces the $\pm 0.6$ ns on $D$.
+\item \textbf{Old method (G): about 7.9 ns too late.} This is entirely the error in the cable length.
+\item \textbf{Run 2 $-$ Run 1 is stable to 0.06 ns across all seven methods.} The difference depends only on the gain, and a 1\% gain change moves a 4.5 ns difference by only 0.04 ns.
+\item \textbf{Why method A:} its gain and offset come from data taken with the cable, it does not need $D$, and it is fitted closest to where the run peaks are. The method systematic is taken as 0.11 ns, from the method comparison in \texttt{calibrate\_delay\_cable.py}, which agrees with the spread of A--D.
+\end{itemize}
+
+%===================================================================
+\section{Run 1 against Run 2}
+\label{sec:runs}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{calibration/cable_only/plots/3_runs_vs_calibration_peaks.png}
+\caption{Run 1 (grey) and Run 2 (purple) on the cable-in time axis (labelled here with $D = 200$ ns, which adds a constant 200 ns), with the cable calibration peaks behind them. The lowest calibration peak is at $t - D = 10$ ns. The Run 1 peak sits next to it. The Run 2 peak lies 3.6 ns below it, so its time is extrapolated.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+ & Run 1 & Run 2 & Run 2 $-$ Run 1 \\
+\midrule
+Separation & 1.00 m & 1.36 m & $+0.36$ m \\
+Flight time at $c$ (minimum) & 3.34 ns & 4.54 ns & $\ge +1.20$ ns \\
+Measured peak, $t - D$ (method A) & $10.91 \pm 0.15$ ns & $6.45 \pm 0.17$ ns & $-4.46 \pm 0.15$ ns \\
+Fixed offset if flight time $\ge h/c$ & $\le 7.6$ ns & $\le 1.9$ ns & -- \\
+Peak width $\sigma$ & 3.5 ns & 3.5 ns & -- \\
+Date & 30 Nov & 1 Dec (cable-test day) & -- \\
+\bottomrule
+\end{tabular}
+\caption{The two runs side by side.}
+\end{table}
+
+\begin{itemize}
+\item \textbf{The peak moved the wrong way.} A longer flight path cannot give an earlier peak, so between the two runs something in the timing chain changed by at least 5.7 ns.
+\item \textbf{The calibration is not the cause.} Every method gives the same difference (Figure~\ref{fig:methods}, right). A gain error only rescales the difference, so it cannot change its sign.
+\item \textbf{Likely causes} are a fixed offset that differed between the days: a different cable or patch lead in the START or STOP line, a discriminator threshold or delay setting, or a change in PMT high voltage, which shifts the transit time.
+\item \textbf{The peak widths are identical} (3.5 ns), so the timing resolution did not change, only the offset.
+\item \textbf{Run 2 is extrapolated:} it lies 3.6 ns below the lowest calibration peak. Over that distance a 1\% gain error would add only 0.04 ns, so this does not affect the conclusion.
+\item \textbf{Consequence:} the absolute times of the two runs cannot simply be subtracted to get a velocity. Either measure the offset on each day (for example with both paddles side by side, $h \approx 0$), or take all separations in one session without touching the electronics.
+\end{itemize}
+
+%===================================================================
+\section{Errors}
+
+\begin{itemize}
+\item \textbf{Peak position} (calibrator peaks): $\sigma_{\text{peak}}^2 = \left[s^2 + (0.02\V)^2/12\right]/N$, where $s$ is the spread of the $N$ counts about the peak. Typical size: 0.02--0.3 ns.
+\item \textbf{Extra scatter:} the fit residuals (0.3--0.4 ns) are larger than these errors because the TAC is not perfectly linear from bin to bin. Each peak gets an extra 0.39 ns error, chosen so that $\chi^2/\mathrm{ndf} = 1$.
+\item \textbf{Converting a voltage:} $t = (V - b)/a$, using the full covariance of $a$ and $b$ ($r \approx -0.9$):
+\[
+\sigma_t^2 = \frac{\sigma_V^2 + \sigma_b^2}{a^2} + \frac{(V-b)^2}{a^4}\sigma_a^2 + \frac{2(V-b)}{a^3}\,\mathrm{cov}(a,b).
+\]
+\item \textbf{Run peaks:} the Gaussian fits have $\chi^2/\mathrm{ndf} = 39$ (Run 1) and 60 (Run 2) because the peaks have exponential tails. The fit error is scaled by $\sqrt{\chi^2/\mathrm{ndf}}$.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Source & on $D$ (ns) & on Run 1 (ns) & on Run 2 (ns) \\
+\midrule
+Calibration peak positions and fit & 0.12 & 0.05 & 0.05 \\
+Run peak position & -- & 0.09 & 0.12 \\
+Gain change between sessions & 0.60 & -- & -- \\
+Choice of method / fit range (A--D) & 0.12 & 0.11 & 0.11 \\
+\midrule
+\textbf{Total} & \textbf{0.63} & \textbf{0.15} & \textbf{0.17} \\
+\midrule
+\textit{Using no-cable calibration (E--F)} & -- & \textit{$+0.7$} & \textit{$+0.7$} \\
+\textit{Offset change between days} & -- & \multicolumn{2}{c}{\textit{$\ge 5.7$ on Run 2 $-$ Run 1}} \\
+\bottomrule
+\end{tabular}
+\caption{Error budget. The calibrator period is taken as exact (crystal controlled). The last two rows are not included in the totals: the first is a bias you avoid by using method A, and the second is not a calibration error at all.}
+\end{table}
+
+%===================================================================
+\section{Next time}
+
+\begin{itemize}
+\item Take the no-cable and cable calibration runs in the same session as the data, with the same settings. This removes the 0.6 ns systematic on $D$ and the 0.7 ns difference between methods.
+\item Measure the timing offset on every day you take data, or take all separations without touching the electronics.
+\item Choose the calibrator period so that a comb peak lies on each side of the run peak, so nothing has to be extrapolated.
+\item Clear the MCA between runs, name files by period, and keep calibration peaks below 360 ns.
+\item Write down every cable, threshold and HV setting with each run.
+\end{itemize}
+
+\textbf{Open questions:} On what date were the no-cable runs taken? What changed in the setup between 30 Nov and 1 Dec?
+
+\textbf{Reproduce:}
+\begin{itemize}
+\item \texttt{python3 calibration/200ns\_delay\_cable/calibrate\_delay\_cable.py}: Steps 1--3. Writes
+\texttt{delay\_cable\_results.txt}, \texttt{delay\_cable\_peaks.csv} and \texttt{calibration\_constants.json}.
+\item \texttt{python3 calibration/compare\_peaks.py}: Sections~\ref{sec:methods}--\ref{sec:runs}. Writes \texttt{method\_comparison.csv}, \texttt{.txt} and \texttt{plots/method\_comparison.png}.
+\item \texttt{python3 calibration/cable\_only/plot\_cable\_only.py}: the run-vs-calibration-peak figure.
+\item All Run 1 and Run 2 scripts read the constants through \texttt{calibration/tof\_calibration.py}, so a new calibration updates them automatically.
+\end{itemize}
+
+\end{document}

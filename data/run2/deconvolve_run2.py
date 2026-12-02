@@ -7,8 +7,11 @@ resolution = two Gaussians with a common centre.
    background-subtracted spectrum. The result should be a step at t0 followed by exp(-(t - t0)/tau).
    An exponential fit to the deconvolved spectrum is compared with the EMG tau.
 The electronics alone (ORTEC 462 calibrator peaks) are one bin wide, so the kernel width is the
-detector/discriminator timing spread, not the TAC. Same time axis as plot_run2_time.py."""
+detector/discriminator timing spread, not the TAC. Same time axis as plot_run2_time.py (cable-in calibration)."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "calibration"))
+from tof_calibration import t_minus_cable, BIN_NS  # cable-in calibration (report/calibration_report.pdf)
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -17,14 +20,8 @@ from scipy.optimize import minimize, curve_fit
 from scipy.special import erfc, erfcx
 
 here = Path(__file__).parent
-A_, B_ = 0.02278, -0.51  # V/ns, V
-to_ns = lambda volts: (volts - B_) / A_
-cv, cn = np.loadtxt(here.parents[1] / "calibration" / "cabletest_220ns.csv", delimiter=",", unpack=True)
-i = np.flatnonzero(cn)
-g = np.split(i, np.flatnonzero(np.diff(i) > 2) + 1)[0]
-T0 = to_ns(np.average(cv[g], weights=cn[g]))
 v, n = np.loadtxt(here / "run2_1-36m_dec1.csv", delimiter=",", unpack=True)
-t = to_ns(v) - T0 + 20
+t = t_minus_cable(v)  # interval minus the delay cable
 dt = t[1] - t[0]
 
 
@@ -123,7 +120,7 @@ a1.plot(xx, model(q, xx), color="#2a78d6", lw=2, label="(2 Gaussians) ⊗ expone
 a1.plot(tw, recon, color="#e07b39", lw=1.2, ls="--", label=f"RL result re-convolved ({it_best} it.)")
 a1.text(0.97, 0.66, f"t0 = {t0:.2f} ns\nsigma = {s1:.2f}, {s2:.2f} ns (core {f:.0%})\ntau = {tau:.2f} +{tau_hi - tau:.2f} -{tau - tau_lo:.2f} ns\nB = {bkg:.1f} / bin\n"
         f"deviance/ndf = {dev:.1f}", transform=a1.transAxes, ha="right", va="top")
-a1.set(xlim=(-15, 40), xlabel="Time minus first cable-test peak + 20 ns (ns)",
+a1.set(xlim=(-15, 40), xlabel="Time minus delay cable (ns)",
        ylabel=f"Counts per {dt:.3f} ns bin", title="Run 2: measured peak and forward fit")
 a1.legend(frameon=False, loc="upper right")
 
@@ -133,7 +130,7 @@ xe = np.linspace(pk, pk + 30, 200)
 a2.plot(xe, expo(xe, *pe), color="#e07b39", lw=2, label=f"exp fit: tau = {pe[1]:.2f} ns")
 a2.plot(xe, N * dt / tau * np.exp(-(xe - t0) / tau), color="#52514e", lw=1, ls=":",
         label=f"forward-fit exponential, tau = {tau:.2f} ns")
-a2.set(xlim=(-15, 40), yscale="log", ylim=(0.5, 3e4), xlabel="Time minus first cable-test peak + 20 ns (ns)",
+a2.set(xlim=(-15, 40), yscale="log", ylim=(0.5, 3e4), xlabel="Time minus delay cable (ns)",
        ylabel=f"Deconvolved counts per {dt:.3f} ns bin", title=f"Deconvolved (kernel: sigma {s1:.2f} & {s2:.2f} ns)")
 a2.legend(frameon=False, loc="upper right")
 for a in (a1, a2):

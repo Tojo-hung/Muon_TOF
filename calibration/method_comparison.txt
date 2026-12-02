@@ -1,0 +1,23 @@
+PEAK FITS (Gaussian + constant, in volts)
+  Run 1: V = 4.4742 +/- 0.0020 V, sigma = 0.0795 V (3.52 ns), chi2/ndf = 39.1
+  Run 2: V = 4.3735 +/- 0.0027 V, sigma = 0.0791 V (3.50 ns), chi2/ndf = 60.4
+
+   method                                               Run 1   Run 2   R2-R1   dRun1   dRun2   (ns)
+A  Cable-in, first peaks kP <= 60 ns (recommended)      10.91    6.45   -4.46   +0.00   +0.00
+B  Cable-in, all comb peaks <= 360 ns                   10.69    6.21   -4.48   -0.22   -0.25
+C  Cable-only, D assumed 200 ns, minus 200              10.91    6.46   -4.46   +0.00   +0.00
+D  Nearest comb peak (10 ns, k = 1, 4.4546 V)           10.87    6.41   -4.46   -0.04   -0.04
+E  No-cable calibration minus measured D                11.57    7.15   -4.42   +0.66   +0.69
+F  Global fit (a, b, D together)                        11.62    7.20   -4.42   +0.71   +0.75
+G  No-cable calibration minus nominal 200 ns (old)      18.75   14.33   -4.42   +7.84   +7.88
+
+SPREADS (ns)
+  cable-in methods A-D : Run 1 0.22, Run 2 0.25, R2-R1 0.03
+  no-cable methods E-F : Run 1 0.06, Run 2 0.05, R2-R1 0.00
+  all valid A-F        : Run 1 0.93, Run 2 0.99, R2-R1 0.06
+  old method G vs A    : Run 1 +7.84, Run 2 +7.88
+  peak-position stat error (A, incl. calibration): Run 1 0.10, Run 2 0.13; method syst 0.11
+
+EXPECTATION
+  light-speed flight times: Run 1 3.34 ns, Run 2 4.54 ns -> Run 2 - Run 1 >= 1.20 ns (slower muons make it larger)
+  measured Run 2 - Run 1 = -4.46 +/- 0.15 ns: wrong sign, 5.7 ns from the minimum expected

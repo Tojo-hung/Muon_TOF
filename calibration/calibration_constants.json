@@ -1,0 +1,43 @@
+{
+  "_note": "Written by calibration/200ns_delay_cable/calibrate_delay_cable.py. Read with calibration/tof_calibration.py.",
+  "no_cable": {
+    "_formula": "t_ns = (V - b) / a",
+    "a_V_per_ns": 0.022800139015458843,
+    "b_V": -0.5133118851623077,
+    "cov_ab": [
+      [
+        6.170335958574612e-11,
+        -1.0513303190955965e-08
+      ],
+      [
+        -1.0513303190955965e-08,
+        2.4705075895677567e-06
+      ]
+    ],
+    "linear_max_ns": 360.0
+  },
+  "cable_in": {
+    "_formula": "t_minus_D_ns = (V - b) / a  (data taken with the delay cable)",
+    "a_V_per_ns": 0.022610373549259377,
+    "b_V": 4.227587765782054,
+    "cov_ab": [
+      [
+        1.1836370376791092e-09,
+        -4.3794570394127036e-08
+      ],
+      [
+        -4.3794570394127036e-08,
+        1.9293283714169477e-06
+      ]
+    ],
+    "fit": "cable combs, kP <= 60 ns",
+    "method_syst_ns": 0.10900801004338323
+  },
+  "delay_cable": {
+    "D_ns": 207.18573977729812,
+    "stat_ns": 0.1176845390868448,
+    "syst_ns": 0.6151470468305374,
+    "nominal_ns": 200.0
+  },
+  "bin_width_V": 0.02
+}

@@ -1,6 +1,9 @@
 """Coan et al. (2006) model N = A exp(-t/tau) + B on the right side of the Run 2 timing peak.
 Same axis as plot_run2_time.py. Poisson likelihood, as in run1/fit_lifetime_model.py."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "calibration"))
+from tof_calibration import t_minus_cable, BIN_NS  # cable-in calibration (report/calibration_report.pdf)
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -8,14 +11,8 @@ import matplotlib.pyplot as plt
 from scipy.optimize import minimize
 
 here = Path(__file__).parent
-A_, B_ = 0.02278, -0.51
-to_ns = lambda volts: (volts - B_) / A_
-cv, cn = np.loadtxt(here.parents[1] / "calibration" / "cabletest_220ns.csv", delimiter=",", unpack=True)
-i = np.flatnonzero(cn)
-g = np.split(i, np.flatnonzero(np.diff(i) > 2) + 1)[0]
-T0 = to_ns(np.average(cv[g], weights=cn[g]))
 v, n = np.loadtxt(here / "run2_1-36m_dec1.csv", delimiter=",", unpack=True)
-t = to_ns(v) - T0 + 20
+t = t_minus_cable(v)  # interval minus the delay cable
 
 
 def fit(lo, hi):
@@ -42,8 +39,8 @@ fig, ax = plt.subplots(figsize=(10, 5.5))
 ax.errorbar(t, n, np.sqrt(n), fmt="o", ms=3, color="#52514e", label="data")
 ax.plot(x, m, color="#2a78d6", lw=2, label=f"A exp(-t/tau) + B, {lo}-{hi} ns")
 ax.text(0.97, 0.7, f"tau = {tau:.1f} ns\nB = {B:.1f}\ndeviance/ndf = {d:.1f}", transform=ax.transAxes, ha="right", va="top")
-ax.set(xlim=(-10, 60), yscale="log", ylim=(0.5, 1e4), xlabel="Time minus first cable-test peak + 20 ns (ns)",
-       ylabel="Counts per 0.878 ns bin", title="Run 2: decay model on the right side of the peak")
+ax.set(xlim=(-10, 60), yscale="log", ylim=(0.5, 1e4), xlabel="Time minus delay cable (ns)",
+       ylabel=f"Counts per {BIN_NS:.3f} ns bin", title="Run 2: decay model on the right side of the peak")
 ax.spines[["top", "right"]].set_visible(False)
 ax.legend(frameon=False, loc="upper right")
 fig.tight_layout()

@@ -19,5 +19,5 @@ for fname, label, color in [("p001_r008_10s", "10 ns", "#2a78d6"), ("p004_r008_1
            ylabel="Counts per 0.02 V bin", title=f"{label} calibrator period, raw voltage ({n.sum():.0f} counts)")
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
-    fig.savefig(here / f"calibration_{label.split()[0]}ns_voltage.png", dpi=180)
+    fig.savefig(here / "plots" / f"calibration_{label.split()[0]}ns_voltage.png", dpi=180)
     plt.close(fig)

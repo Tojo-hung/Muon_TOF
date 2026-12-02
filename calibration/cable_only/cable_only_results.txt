@@ -1,0 +1,9 @@
+CABLE-ONLY CALIBRATION (cable assumed 200 ns, fit to 10 peaks with t <= 260 ns)
+  V = 22.610 +/- 0.034 mV/ns * t + (-0.2945 +/- 0.0082) V
+  t = 44.227 * V + 13.02 ns;  bin = 0.885 ns;  0 V -> 13.0 ns, 10 V -> 455.3 ns
+  rms residual (fitted peaks) 0.07 ns
+
+Run 1 (1 m, 30 Nov): peak 4.4742 V -> 210.91 +/- 0.10 ns (minus 200 ns: 10.91 ns), sigma 3.52 ns
+Run 2 (1.36 m, 1 Dec): peak 4.3735 V -> 206.45 +/- 0.13 ns (minus 200 ns: 6.45 ns), sigma 3.50 ns
+Run 2 - Run 1 = -4.46 ns
+Lowest calibration peak: 4.4546 V = 210.0 ns (Run 2 is 3.6 ns below it: extrapolated)

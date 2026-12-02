@@ -1,5 +1,9 @@
-"""cabletest 10 ns, 40 ns and 220 ns on one time axis, original calibration t = (V + 0.51) / 0.02278."""
+"""cabletest 10 ns, 40 ns and 220 ns (20 ns period) on one time axis, cable-in calibration (time minus cable delay).
+Note: cabletest_40ns.csv also contains the 10 ns run (MCA not cleared)."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tof_calibration import t_minus_cable, BIN_NS
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -7,15 +11,14 @@ import matplotlib.pyplot as plt
 
 here = Path(__file__).parent
 cal = here
-A, B = 0.02278, -0.51  # V/ns, V
-sets = [("cabletest_10ns", "cabletest 10 ns", "#2a78d6", -6),
+sets = [("cabletest_10ns.csv", "cabletest 10 ns", "#2a78d6", -6),
         ("cabletest_40ns.csv", "cabletest 40 ns", "#d6552a", 6),
         ("cabletest_220ns.csv", "cabletest 220 ns", "#2a9d5c", 0)]
 
 fig, ax = plt.subplots(figsize=(18, 7))
 for fname, label, color, dx in sets:
     v, n = np.loadtxt(cal / fname, delimiter=",", unpack=True)
-    t = (v - B) / A
+    t = t_minus_cable(v)
     ax.step(t, n, where="mid", color=color, lw=1.4, label=f"{label} ({n.sum():.0f} counts)")
     ax.fill_between(t, n, step="mid", color=color, alpha=0.2)
     i = np.flatnonzero(n)
@@ -28,10 +31,10 @@ for fname, label, color, dx in sets:
         else:
             ax.annotate(f"{c:.1f}", (c, n[g].max()), xytext=(dx, 3), textcoords="offset points",
                         ha="center", va="bottom", fontsize=6.5, rotation=90, color=color)
-ax.set(xlim=(210, 460), ylim=(0, ax.get_ylim()[1] * 1.25), xlabel="Time (ns), t = (V + 0.51) / 0.02278",
-       ylabel="Counts per 0.878 ns bin")
-ax.set_title("Cable tests, original calibration (peak labels in ns)", pad=28)
+ax.set(xlim=(0, 255), ylim=(0, ax.get_ylim()[1] * 1.25), xlabel="Time minus delay cable (ns)",
+       ylabel=f"Counts per {BIN_NS:.3f} ns bin")
+ax.set_title("Cable tests, cable-in calibration (peak labels in ns)", pad=28)
 ax.spines[["top", "right"]].set_visible(False)
 ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3)
 fig.tight_layout()
-fig.savefig(here / "cabletest_overlay_time.png", dpi=180)
+fig.savefig(here / "plots" / "cabletest_overlay_time.png", dpi=180)

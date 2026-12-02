@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 here = Path(__file__).parent
-for fname, label, color in [("cabletest_10ns", "10 ns", "#2a78d6"), ("cabletest_40ns.csv", "40 ns", "#d6552a")]:
+for fname, label, color in [("cabletest_10ns.csv", "10 ns", "#2a78d6"), ("cabletest_40ns.csv", "40 ns", "#d6552a")]:
     v, n = np.loadtxt(here / fname, delimiter=",", unpack=True)
     fig, ax = plt.subplots(figsize=(13, 5))
     ax.bar(v, n, width=0.02, color=color)
@@ -21,6 +21,6 @@ for fname, label, color in [("cabletest_10ns", "10 ns", "#2a78d6"), ("cabletest_
            ylabel="Counts per 0.02 V bin", title=f"cabletest {label}, raw voltage ({n.sum():.0f} counts, {len(cs)} peaks)")
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
-    fig.savefig(here / f"cabletest_{label.split()[0]}ns_voltage.png", dpi=180)
+    fig.savefig(here / "plots" / f"cabletest_{label.split()[0]}ns_voltage.png", dpi=180)
     plt.close(fig)
     print(label, np.round(np.diff(cs).mean(), 4), "V mean spacing")

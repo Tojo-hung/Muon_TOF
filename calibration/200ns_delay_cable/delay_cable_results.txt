@@ -1,0 +1,69 @@
+DATA CHECK
+  cabletest_40ns - cabletest_10ns >= 0 in every bin; 59 of 78 non-empty 10 ns bins are unchanged -> 40 ns file is cumulative
+  counts: 10 ns 630, 40 ns alone 268, 20 ns ('220ns') 293
+  cable_10ns: 25 peaks, first 4.4546 V, mean spacing 0.2211 V = 9.71 ns
+  cable_20ns: 12 peaks, first 4.6792 V, mean spacing 0.4434 V = 19.46 ns
+  cable_40ns: 6 peaks, first 5.1357 V, mean spacing 0.8820 V = 38.72 ns
+
+NO-CABLE CALIBRATION (unweighted, peaks <= 360 ns, same as calibrate_tac.py)
+  a = 22.8001 mV/ns, b = -0.5133 V, bin = 0.8772 ns
+
+FIRST-PEAK TEST (which k is the lowest cable peak?)
+  P =  10 ns: first peak 4.4546 V -> 217.89 ns
+  P =  20 ns: first peak 4.6792 V -> 227.74 ns
+  P =  40 ns: first peak 5.1357 V -> 247.76 ns
+  T_first = D + k0 P  ->  k0 = 0.997 +/- 0.004,  D = 207.88 +/- 0.11 ns
+  k0 = 1: the calibrator's first stop is one period after the start (k = 0 would need k0 = 0).
+
+GLOBAL FIT (no-cable + cable peaks with true interval <= 360 ns: 52 + 25 = 77 peaks, ndf = 74)
+  counting errors only : chi2/ndf = 1624/74 = 22.0  (p = 2.9e-290) -> D = 207.156 +/- 0.023 ns (too small)
+  extra per-peak error : s_extra = 8.84 mV = 0.388 ns  (chi2/ndf = 1)
+  a = 22.7792 +/- 0.0119 mV/ns
+  b = -0.5100 +/- 0.0023 V
+  D = 207.186 +/- 0.118 ns
+  correlations: r(a,b) = -0.835, r(a,D) = -0.544, r(b,D) = +0.189
+  inverse: t(ns) = 43.900 V + 22.39;  bin = 0.8780 +/- 0.0005 ns
+
+CROSS-CHECKS
+  cable_10ns: 15 peaks <= 360 ns, D = 207.02 ns, spread 0.67 ns, error of mean 0.17 ns
+  cable_20ns:  7 peaks <= 360 ns, D = 207.04 ns, spread 0.65 ns, error of mean 0.25 ns
+  cable_40ns:  3 peaks <= 360 ns, D = 207.30 ns, spread 0.50 ns, error of mean 0.29 ns
+  gain from cable combs alone: 22.4711 +/- 0.0198 mV/ns (no-cable runs: 22.8001); difference -1.44%
+  interpolation on p001_r256 comb, <= 360 ns: 25 peaks, D = 207.07 ns, spread 0.41 ns, error of mean 0.08 ns, typical counting error 0.18 ns
+  interpolation on p001_r256 comb, > 360 ns : 18 peaks, D = 206.14 ns, spread 0.47 ns, error of mean 0.11 ns, typical counting error 0.28 ns
+  interpolation on p001_r256 comb, all      : 43 peaks, D = 206.68 ns, spread 0.63 ns, error of mean 0.10 ns, typical counting error 0.20 ns
+  linear calibration applied above 360 ns would give D = 203.8 ns (biased by TAC non-linearity; do not use)
+  linear-range cut 300 ns: D = 207.336 +/- 0.153 ns (58 peaks)
+  linear-range cut 330 ns: D = 207.229 +/- 0.126 ns (70 peaks)
+  linear-range cut 360 ns: D = 207.186 +/- 0.118 ns (77 peaks)
+  systematic (method difference, linear fit vs interpolation): 0.12 ns
+
+RUN 1 PEAK (Gaussian + constant, 4.20-4.75 V, as in data/run1)
+  V_peak = 4.4742 +/- 0.0003 V (fit), chi2/ndf = 39.1, scaled error 0.0020 V
+  interval at TAC  T = (V - b)/a = 218.81 +/- 0.11 ns
+  T - D = 11.62 ns
+    from a, b, D (with correlations) : 0.09 ns
+    from Run 1 peak position         : 0.09 ns
+    method systematic on D           : 0.12 ns
+    total                            : 0.17 ns
+  old value with D = 200 ns exactly: 18.8 ns
+  (ignoring the correlations would give 0.24 ns instead of 0.17 ns)
+
+GAIN IN THE SAME VOLTAGE WINDOW (4.44-7.61 V)
+  no cable (p001_r256, 14 peaks): 22.679 +/- 0.036 mV/ns
+  cable (all combs, common slope, 25 peaks): 22.471 +/- 0.018 mV/ns
+  difference -0.92% +/- 0.18%  (5.1 sigma)
+  over the ~140 ns window this moves D by about 1.3 ns from one end to the other
+  D(T) from interpolation (<= 360 ns): D = 207.65 ns at 220 ns, slope -0.87 +/- 0.10 ns per 100 ns
+  D drifts by 1.21 ns over 139 ns -> gain systematic on D: +/- 0.60 ns
+
+RESULT  D = 207.19 +/- 0.12 (stat) +/- 0.62 (syst) ns [syst = gain 0.60 (+) method 0.12]; nominal 200 ns is 7.2 ns short
+
+CABLE-IN CALIBRATION  V = a' (kP) + b''  ->  t - D = (V - b'')/a'
+  all cable peaks <= 360 ns (25 peaks): a' = 22.471 +/- 0.020 mV/ns, b'' = 4.2340 +/- 0.0018 V, r = -0.889
+    Run 1 peak: T - D = 10.69 +/- 0.12 ns  (calibration 0.07, peak 0.09)
+  first peaks only, kP <= 60 ns (10 peaks): a' = 22.610 +/- 0.034 mV/ns, b'' = 4.2276 +/- 0.0014 V, r = -0.916
+    Run 1 peak: T - D = 10.91 +/- 0.10 ns  (calibration 0.05, peak 0.09)
+  nearest cable peak (10 ns comb, k = 1, 4.4546 V): T - D = 10 + (V_R - V_1)/a' = 10.87 +/- 0.16 ns
+  recommended: T - D = 10.91 +/- 0.10 (stat) +/- 0.11 (method) ns
+  compare: no-cable calibration + D from global fit gives 11.62 +/- 0.17 ns; difference 0.71 ns = the day-to-day gain/offset change

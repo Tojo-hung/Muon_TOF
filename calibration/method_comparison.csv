@@ -1,0 +1,8 @@
+key,method,family,run1_ns,run1_err_ns,run2_ns,run2_err_ns,run2_minus_run1_ns
+A,"Cable-in, first peaks kP <= 60 ns (recommended)",cable-in,10.909,0.090,6.452,0.121,-4.457
+B,"Cable-in, all comb peaks <= 360 ns",cable-in,10.691,0.091,6.207,0.122,-4.484
+C,"Cable-only, D assumed 200 ns, minus 200",cable-in,10.913,0.090,6.456,0.121,-4.457
+D,"Nearest comb peak (10 ns, k = 1, 4.4546 V)",cable-in,10.869,0.090,6.412,0.121,-4.457
+E,"No-cable calibration minus measured D",no-cable,11.565,0.089,7.146,0.120,-4.419
+F,"Global fit (a, b, D together)",no-cable,11.621,0.089,7.197,0.120,-4.423
+G,"No-cable calibration minus nominal 200 ns (old)",old,18.751,0.089,14.331,0.120,-4.419

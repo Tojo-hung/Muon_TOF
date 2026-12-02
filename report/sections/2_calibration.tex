@@ -1,78 +1,47 @@
 \section{Calibration}
 
+\begin{itemize}
+  \item Full details, errors and all calibration plots: \texttt{report/calibration\_report.pdf}.
+  \item Constants: \texttt{calibration/calibration\_constants.json}.
+  \item Every analysis script reads them through \texttt{calibration/tof\_calibration.py}.
+\end{itemize}
+
 \begin{enumerate}
-  \item An ORTEC 462 time calibrator gives pulses at multiples of the period, up to the range.
-  \item File \texttt{pXXX\_rYYY}: period XXX, range YYY, in units of 0.01\,$\mu$s.
-  \item Each run lasts 10\,s.
-  \item Peak position $=$ count-weighted centroid of adjacent bins.
-  \item Each peak is assigned an integer $k$, giving $t = k \times$ period.
-  \item Linear fit of $V$ against $t$, using peaks up to 360\,ns.
+  \item An ORTEC 462 time calibrator gives START, then STOP pulses at $k \times P$ ($k = 1, 2, \dots$).
+  \item \textbf{Without the cable} (7 runs): linear fit of peak voltage against $kP$, peaks up to 360\,ns.
+  \item \textbf{With the cable} in the STOP line (periods 10, 20, 40\,ns): every peak moves up by the cable delay $D$.
+  \item \textbf{Cable-in calibration}: fit the cable runs against $kP$. This gives time minus the cable delay
+        directly, so $D$ is not needed. Used for all data taken with the cable.
 \end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{calibration/no_delay_cable/plots/calibration_fit.png}
+  \caption{No-cable calibration. Above 360\,ns the TAC is not linear.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{calibration/200ns_delay_cable/plots/calib_cable_in_fit.png}
+  \caption{Cable-in calibration used for Run 1 and Run 2. Dashed line: Run 1 peak.}
+\end{figure}
 
 \begin{table}[H]
   \centering
-  \begin{tabular}{lccc}
+  \begin{tabular}{lll}
     \toprule
-    Run & Period (ns) & Range (ns) & Peaks \\
+    Calibration & Formula & Bin (0.02\,V) \\
     \midrule
-    \texttt{p001\_r008} & 10  & 80   & 6  \\
-    \texttt{p001\_r256} & 10  & 2560 & 44 \\
-    \texttt{p002\_r008} & 20  & 80   & 3  \\
-    \texttt{p004\_r008} & 40  & 80   & 2  \\
-    \texttt{p008\_r256} & 80  & 2560 & 5  \\
-    \texttt{p016\_r256} & 160 & 2560 & 2  \\
-    \texttt{p032\_r256} & 320 & 2560 & 1  \\
+    No cable & $t = 43.86\,V + 22.5$\,ns & 0.877\,ns \\
+    Cable in & $t - D = 44.23\,(V - 4.228)$\,ns & 0.885\,ns \\
+    \midrule
+    Cable delay & \multicolumn{2}{l}{$D = 207.2 \pm 0.1\,(\mathrm{stat}) \pm 0.6\,(\mathrm{syst})$\,ns (labelled 200\,ns)} \\
     \bottomrule
   \end{tabular}
-  \caption{Calibration runs (63 peaks in total).}
 \end{table}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\linewidth]{calibration/plots/p001_r008_10s.png}
-\end{figure}
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\linewidth]{calibration/plots/p001_r256_10s.png}
-\end{figure}
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\linewidth]{calibration/plots/p002_r008_10s.png}
-\end{figure}
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\linewidth]{calibration/plots/p004_r008_10s.png}
-\end{figure}
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\linewidth]{calibration/plots/p008_r256_10s.png}
-\end{figure}
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\linewidth]{calibration/plots/p016_r256_10s.png}
-\end{figure}
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.85\linewidth]{calibration/plots/p032_r256_10s.png}
-\end{figure}
-
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.9\linewidth]{calibration/plots/calibration_fit.png}
-  \caption{Linear fit and residuals. Shaded band: $\pm$ half a bin.}
-\end{figure}
-
-\subsection*{Result}
-\begin{align*}
-  V &= (0.022800\,\mathrm{V/ns})\, t - 0.5133\,\mathrm{V} \\
-  t\,(\mathrm{ns}) &= 43.859\, V(\mathrm{V}) + 22.51
-\end{align*}
-
 \begin{itemize}
-  \item One 0.02\,V bin $= 0.877$\,ns.
-  \item 52 peaks fitted: rms residual 0.26\,ns, maximum 0.73\,ns.
-  \item Above 360\,ns (11 peaks, not fitted): deviation up to 5.1\,ns.
-  \item The zero offset assumes no extra start--stop delay in the calibrator.
-  \item Assumes the same TAC settings as in Run 1.
+  \item No-cable fit: 52 peaks, rms residual 0.26\,ns.
+  \item The TAC gain on the cable-test day (1 December) was 0.9\% lower than in the no-cable runs. This is the 0.6\,ns systematic on $D$.
+  \item Run 1 (30 November) is assumed to have the same gain as the cable test.
 \end{itemize}

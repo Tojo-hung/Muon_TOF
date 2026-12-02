@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 
 here = Path(__file__).parent
 cal = here
-sets = [("cabletest_10ns", "cabletest 10 ns", "#2a78d6", -6),
+sets = [("cabletest_10ns.csv", "cabletest 10 ns", "#2a78d6", -6),
         ("cabletest_40ns.csv", "cabletest 40 ns", "#d6552a", 6),
         ("cabletest_220ns.csv", "cabletest 220 ns", "#2a9d5c", 0)]
 
@@ -32,4 +32,4 @@ ax.set_title("Cable tests, raw voltage (peak labels in V)", pad=28)
 ax.spines[["top", "right"]].set_visible(False)
 ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3)
 fig.tight_layout()
-fig.savefig(here / "cabletest_overlay_voltage.png", dpi=180)
+fig.savefig(here / "plots" / "cabletest_overlay_voltage.png", dpi=180)
